@@ -1,4 +1,4 @@
-# waydroid-linux-arm64-37
+# waydroid-android17-debian13-amd64
 
 Debian package carrying a complete **Waydroid Android 17** setup for x86_64
 Debian hosts, with ARM64 app/game translation enabled.
@@ -14,7 +14,7 @@ Debian hosts, with ARM64 app/game translation enabled.
   descriptors from `lineageos.waydroid.*` to `id.waydro.waydroid.*` for
   Android 17, keeping `*.waydroid-orig` backups.
 - `scripts/install.sh` — the setup tool installed as
-  `waydroid-linux-arm64-37-setup`: links the images into
+  `waydroid-android17-debian13-amd64-setup`: links the images into
   `/etc/waydroid-extra/images`, backs up existing images, prepares
   `/var/lib/waydroid/waydroid.cfg`, runs `waydroid init -f`, installs the
   multitouch overlay, and applies the host descriptor patch.
@@ -27,8 +27,8 @@ Debian hosts, with ARM64 app/game translation enabled.
 ## Install
 
 ```bash
-sudo apt install ./waydroid-linux-arm64-37.deb
-sudo waydroid-linux-arm64-37-setup
+sudo apt install ./waydroid-android17-debian13-amd64.deb
+sudo waydroid-android17-debian13-amd64-setup
 ```
 
 Start Waydroid as your normal desktop user — **never with sudo**:
@@ -86,7 +86,7 @@ is left in place.
 ## Remove
 
 ```bash
-sudo apt remove waydroid-linux-arm64-37
+sudo apt remove waydroid-android17-debian13-amd64
 ```
 
 Package files under `/usr/share` and the convenience commands are removed.

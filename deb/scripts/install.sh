@@ -1,10 +1,10 @@
 #!/bin/bash
-# waydroid-linux-arm64-37-setup
+# waydroid-android17-debian13-amd64-setup
 # Install bundled Android 17 (LineageOS 24.0 / SDK 37) Waydroid images with
 # working ARM64 libndk translation, plus the host patches needed on Debian 13.
 set -euo pipefail
 
-PKG=waydroid-linux-arm64-37
+PKG=waydroid-android17-debian13-amd64
 PKG_DIR="/usr/share/$PKG"
 SRC_IMG="$PKG_DIR/images"
 OVL_XML="$PKG_DIR/overlay/vendor/etc/permissions/android.hardware.touchscreen.multitouch.xml"

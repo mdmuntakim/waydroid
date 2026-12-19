@@ -1,6 +1,6 @@
 # Build outputs
 *.deb
-waydroid-linux-arm64-37.deb
+waydroid-android17-debian13-amd64.deb
 SHA256SUMS
 
 # Android images and backups

@@ -58,14 +58,14 @@ Waydroid Android 17 brings a complete LineageOS 24.0 system image to Debian 13 w
 1. Download the release package:
 
    ```bash
-   wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android-17-debian-13-amd64.deb
+   wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android17-debian13-amd64.deb
    ```
 
 2. Install the package and run the setup tool:
 
    ```bash
-   sudo apt install ./waydroid-android-17-debian-13-amd64.deb
-   sudo waydroid-linux-arm64-37-setup
+   sudo apt install ./waydroid-android17-debian13-amd64.deb
+   sudo waydroid-android17-debian13-amd64-setup
    ```
 
 3. Start Waydroid as your **normal desktop user** — never with `sudo`:
@@ -117,7 +117,7 @@ Regular `adb shell` stays `uid=2000(shell)`. Waydroid's patched `adbd` reports `
 
 | Asset | Description |
 | --- | --- |
-| `waydroid-android-17-debian-13-amd64.deb` | Self-contained package: Android 17 images, overlay XML, setup tool, host descriptor patcher |
+| `waydroid-android17-debian13-amd64.deb` | Self-contained package: Android 17 images, overlay XML, setup tool, host descriptor patcher |
 | `SHA256SUMS` | Checksum for the release package |
 | Source code (zip / tar.gz) | GitHub-generated archives of this repository |
 
@@ -126,8 +126,8 @@ Package contents:
 - `system.img` — WayDroid-ATV `20261017`, LineageOS 24.0 (Android 17, SDK 37, GAPPS, x86_64)
 - `vendor.img` — matching vendor image
 - `android.hardware.touchscreen.multitouch.xml` — overlay declaring multitouch features
-- `waydroid-linux-arm64-37-setup` — one-command installer
-- `waydroid-linux-arm64-37-fix-descriptors` — host AIDL descriptor patch utility
+- `waydroid-android17-debian13-amd64-setup` — one-command installer
+- `waydroid-android17-debian13-amd64-fix-descriptors` — host AIDL descriptor patch utility
 
 ## Build from source
 
@@ -137,10 +137,10 @@ The build script packages the Android images currently linked in `/etc/waydroid-
 sudo ./build-deb.sh
 ```
 
-By default the package is written next to the script as `waydroid-linux-arm64-37.deb`. Override the output location with `OUT`:
+By default the package is written next to the script as `waydroid-android17-debian13-amd64.deb`. Override the output location with `OUT`:
 
 ```bash
-sudo OUT=/path/to/waydroid-linux-arm64-37.deb ./build-deb.sh
+sudo OUT=/path/to/waydroid-android17-debian13-amd64.deb ./build-deb.sh
 ```
 
 ## Project layout

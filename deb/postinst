@@ -2,10 +2,10 @@
 set -e
 if [ "$1" = "configure" ]; then
     cat <<'EOF'
-waydroid-linux-arm64-37 installed.
+waydroid-android17-debian13-amd64 installed.
 
 To apply the bundled images and patches, run:
-  sudo waydroid-linux-arm64-37-setup
+  sudo waydroid-android17-debian13-amd64-setup
 
 Then start Waydroid as your normal user (not root):
   nohup waydroid session start >/dev/null 2>&1 &

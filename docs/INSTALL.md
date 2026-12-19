@@ -22,7 +22,7 @@ sudo apt install waydroid
 Download the `.deb` and its checksum from the [latest release](https://github.com/mdmuntakim/waydroid/releases/latest):
 
 ```bash
-wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android-17-debian-13-amd64.deb
+wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android17-debian13-amd64.deb
 wget https://github.com/mdmuntakim/waydroid/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
@@ -30,8 +30,8 @@ sha256sum -c SHA256SUMS
 Install the package and run the setup tool:
 
 ```bash
-sudo apt install ./waydroid-android-17-debian-13-amd64.deb
-sudo waydroid-linux-arm64-37-setup
+sudo apt install ./waydroid-android17-debian13-amd64.deb
+sudo waydroid-android17-debian13-amd64-setup
 ```
 
 The setup tool:
@@ -82,13 +82,13 @@ If a `waydroid` package update replaces the host interface files, apply the
 patch again:
 
 ```bash
-sudo /usr/share/waydroid-linux-arm64-37/scripts/fix-descriptors.sh
+sudo /usr/share/waydroid-android17-debian13-amd64/scripts/fix-descriptors.sh
 ```
 
 ## Remove
 
 ```bash
-sudo apt remove waydroid-linux-arm64-37
+sudo apt remove waydroid-android17-debian13-amd64
 ```
 
 Removing the package removes the packaged files under `/usr/share` and the
