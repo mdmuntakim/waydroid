@@ -167,6 +167,20 @@ sudo OUT=/path/to/waydroid-linux-arm64-37.deb ./build-deb.sh
 └── THIRD_PARTY_NOTICES.md
 ```
 
+## FAQ
+
+**Is this the official Waydroid package?** No — it is an unofficial community package for Debian 13 that bundles the WayDroid-ATV Android 17 image and automates host setup.
+
+**Can it run ARM64-only apps and games?** Yes. It uses the image's `libndk_translation.so` to translate ARM64 apps on x86_64, and declares multitouch features so ARM64-only titles are visible in Google Play.
+
+**Does it include Google Play?** Yes. The bundled LineageOS 24.0 image includes Google Play services and the Play Store.
+
+**Why root without `su`?** The debug/root profile follows the classic LineageOS 18.1 image model: `ro.debuggable=1`, `test-keys`, and `adb_root` are enabled, and root is available through `sudo waydroid shell`.
+
+**What are the requirements?** Debian 13 x86_64, Waydroid 1.6.3, `libgbinder >= 1.1.45`, a Wayland desktop session, and roughly 2.7 GB for the package plus Android user data.
+
+**How do I verify the download?** Release assets include `SHA256SUMS`; run `sha256sum -c SHA256SUMS`.
+
 ## Credits
 
 - [Waydroid](https://github.com/waydroid/waydroid) — Android container for Linux
