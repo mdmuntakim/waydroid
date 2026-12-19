@@ -2,6 +2,26 @@
 
 **A ready-to-install Waydroid image package with Android 17 (LineageOS 24.0 / SDK 37), ARM64 app & game translation, Google Play, and a streamlined debug/root profile.**
 
+## Quick access
+[![GitHub Release](https://img.shields.io/github/release/mdmuntakim/waydroid.svg)](https://github.com/mdmuntakim/waydroid/releases/latest)
+[![GitHub Stars](https://img.shields.io/github/stars/mdmuntakim/waydroid.svg?color=EA54A6)](https://github.com/mdmuntakim/waydroid/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/mdmuntakim/waydroid.svg?color=006EB3)](https://github.com/mdmuntakim/waydroid/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/mdmuntakim/waydroid.svg)](https://github.com/mdmuntakim/waydroid/issues)
+
+**Quick start** (one‑command):
+```bash
+echo 'deb [trusted=yes] https://github.com/mdmuntakim/waydroid/releases/latest/download/ ./' | sudo tee /etc/apt/sources.list.d/waydroid-android17.list
+sudo apt update
+sudo apt install waydroid-android17
+sudo waydroid-android17-setup
+```
+
+Start Waydroid as your **normal desktop user** — never with `sudo`:
+```bash
+nohup waydroid session start >/dev/null 2>&1 &
+waydroid show-full-ui
+```
+
 [![Latest release](https://img.shields.io/github/v/release/mdmuntakim/waydroid?style=for-the-badge&logo=github)](https://github.com/mdmuntakim/waydroid/releases/latest)
 [![Stars](https://img.shields.io/github/stars/mdmuntakim/waydroid?style=for-the-badge&logo=github)](https://github.com/mdmuntakim/waydroid/stargazers)
 [![CI](https://img.shields.io/github/actions/workflow/status/mdmuntakim/waydroid/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/mdmuntakim/waydroid/actions/workflows/ci.yml)
