@@ -1,0 +1,40 @@
+name: Compatibility report
+description: Share whether the package works on your system (success reports welcome)
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Positive compatibility reports are just as useful as
+        problem reports — they help other users know which systems work.
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      placeholder: Debian 13 (Trixie) x86_64
+    validations:
+      required: true
+  - type: input
+    id: waydroid
+    attributes:
+      label: Waydroid version
+      description: Output of `waydroid --version` or package version.
+      placeholder: 1.6.3
+  - type: input
+    id: desktop
+    attributes:
+      label: Desktop / Wayland compositor
+      placeholder: KDE Plasma 6 Wayland
+  - type: textarea
+    id: result
+    attributes:
+      label: What worked or did not work?
+      description: Include steps and any relevant output from docs/VERIFY.md.
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: Verification output
+      description: Paste relevant lines from `docs/VERIFY.md`.
+      render: text

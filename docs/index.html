@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waydroid Android 17 for Debian 13</title>
+  <meta name="description" content="Ready-to-install Waydroid package with Android 17 (LineageOS 24.0 / SDK 37), ARM64 app and game translation, Google Play, and one-command setup for Debian 13 x86_64.">
+  <meta property="og:title" content="Waydroid Android 17 for Debian 13">
+  <meta property="og:description" content="Android 17, ARM64 translation, Google Play, and a streamlined debug/root profile — packaged for Debian 13.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mdmuntakim.github.io/waydroid/">
+  <meta property="og:image" content="https://mdmuntakim.github.io/waydroid/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0d2035;
+      --panel-2: #102840;
+      --line: #1d3c58;
+      --text: #eaf4fb;
+      --muted: #9db7cd;
+      --accent: #3ddc84;
+      --accent-2: #35b8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(1100px 600px at 85% -10%, rgba(53,184,255,.18), transparent 60%),
+                  radial-gradient(800px 500px at -10% 100%, rgba(61,220,132,.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(7,17,31,.78);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #06101d; font-weight: 900; font-size: 13px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .hero { padding: 72px 0 48px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #8fc1df; text-transform: uppercase; margin-bottom: 20px; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+    h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.03; letter-spacing: -.04em; margin: 0 0 20px; }
+    h1 span { background: linear-gradient(90deg, #fff, #9fe8c2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 19px; color: #bfd6e7; max-width: 600px; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; text-decoration: none; font-weight: 750; font-size: 15px; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #06101d; }
+    .btn-secondary { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--text); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: rgba(255,255,255,.025); }
+    .shot-frame { border: 1px solid var(--line); border-radius: 18px; padding: 8px; background: rgba(13,32,53,.65); box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+    .shot-frame img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    section { padding: 48px 0; }
+    h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; margin: 0 0 10px; }
+    .section-lead { color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: linear-gradient(180deg, rgba(16,40,64,.8), rgba(13,32,53,.55)); }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(61,220,132,.11); color: var(--accent); font-weight: 900; margin-bottom: 12px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0a1828; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .tall { max-width: 540px; margin: 18px auto 0; }
+    .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    pre { margin: 0; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: #060e18; overflow-x: auto; font-size: 13.5px; line-height: 1.65; color: #c9e1f2; }
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .steps li { position: relative; padding: 14px 16px 14px 50px; border: 1px solid var(--line); border-radius: 12px; background: rgba(13,32,53,.5); color: #c7dbea; }
+    .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 14px; top: 14px; width: 24px; height: 24px; border-radius: 50%; background: rgba(61,220,132,.15); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+    .note { border: 1px solid #2a4f6c; background: rgba(53,184,255,.07); border-radius: 14px; padding: 16px 18px; color: #b9d3e8; font-size: 14px; }
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+    footer a { color: #bfe3f8; }
+    @media (max-width: 820px) {
+      .hero, .install-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .grid, .gallery { grid-template-columns: 1fr; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#top"><span class="brand-mark">17</span> Waydroid Android 17</a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/mdmuntakim/waydroid">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Unofficial community build</div>
+        <h1>Android 17 on Debian 13, <span>ready to run.</span></h1>
+        <p class="lead">A self-contained Waydroid package with Android 17 (LineageOS 24.0 / SDK 37), ARM64 app &amp; game translation, Google Play, and one-command setup.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-linux-arm64-37.deb">Download .deb</a>
+          <a class="btn btn-secondary" href="https://github.com/mdmuntakim/waydroid">View source on GitHub</a>
+        </div>
+        <div class="meta">
+          <span class="pill">Debian 13 x86_64</span>
+          <span class="pill">Waydroid 1.6.3</span>
+          <span class="pill">MIT licensed packaging</span>
+          <span class="pill">Android 17 · SDK 37</span>
+        </div>
+      </div>
+      <div class="shot-frame">
+        <img src="assets/app-drawer.webp" alt="Waydroid Android 17 app drawer with Play Store, Settings, Files, Gallery and Termux">
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Everything needed for a desktop Android experience</h2>
+        <p class="section-lead">Reproducible packaging, clean host integration, and the Android pieces required for modern apps and games on x86_64.</p>
+        <div class="grid">
+          <div class="card"><div class="icon">17</div><h3>Android 17 / LineageOS 24.0</h3><p>SDK 37 system and vendor images with Google Play services included.</p></div>
+          <div class="card"><div class="icon">A</div><h3>ARM64 translation</h3><p>Uses the image's own <code>libndk_translation.so</code> so ARM64-only apps and games install and run.</p></div>
+          <div class="card"><div class="icon">▶</div><h3>Google Play ready</h3><p>Multitouch feature overlay applied so the store lists ARM64-only titles.</p></div>
+          <div class="card"><div class="icon">#</div><h3>Debug/root profile</h3><p><code>ro.debuggable=1</code>, <code>test-keys</code>, running <code>adb_root</code>, and root shell via <code>sudo waydroid shell</code>.</p></div>
+          <div class="card"><div class="icon">⚡</div><h3>One-command setup</h3><p>Links the images, prepares the config, initializes offline, installs the overlay and applies the host patch.</p></div>
+          <div class="card"><div class="icon">↺</div><h3>Safe upgrades</h3><p>Timestamped backups for replaced images and configuration; user data stays in place.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="wrap">
+        <h2>Screenshots</h2>
+        <p class="section-lead">A look at the Android 17 interface inside Waydroid on Debian 13.</p>
+        <div class="gallery">
+          <figure><img src="assets/about.webp" alt="About phone showing Android 17 and LineageOS 24.0" loading="lazy"><figcaption>About phone — Android 17, LineageOS 24.0</figcaption></figure>
+          <figure><img src="assets/settings.webp" alt="Network and internet settings" loading="lazy"><figcaption>Settings — Network &amp; internet</figcaption></figure>
+          <figure><img src="assets/display.webp" alt="Display settings" loading="lazy"><figcaption>Display</figcaption></figure>
+          <figure><img src="assets/sound.webp" alt="Sound and vibration settings" loading="lazy"><figcaption>Sound &amp; vibration</figcaption></figure>
+          <figure><img src="assets/storage.webp" alt="Storage settings" loading="lazy"><figcaption>Storage</figcaption></figure>
+          <figure><img src="assets/apps.webp" alt="All apps list" loading="lazy"><figcaption>All apps</figcaption></figure>
+        </div>
+        <figure class="tall"><img src="assets/quick-settings.webp" alt="Quick settings control center" loading="lazy"><figcaption>Quick settings / control center</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>Install in three steps</h2>
+        <p class="section-lead">Requires Debian 13 (Trixie) x86_64, Waydroid 1.6.3, libgbinder ≥ 1.1.45, and a Wayland desktop session.</p>
+        <div class="install-grid">
+          <ol class="steps">
+            <li>Download the release package and checksum.</li>
+            <li>Install the package, then run <code>sudo waydroid-linux-arm64-37-setup</code>.</li>
+            <li>Start Waydroid as your normal user — never with <code>sudo</code>.</li>
+          </ol>
+          <pre><code>wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-linux-arm64-37.deb
+wget https://github.com/mdmuntakim/waydroid/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS
+
+sudo apt install ./waydroid-linux-arm64-37.deb
+sudo waydroid-linux-arm64-37-setup
+
+# start as your desktop user
+nohup waydroid session start &gt;/dev/null 2&gt;&amp;1 &amp;
+waydroid show-full-ui</code></pre>
+        </div>
+        <p class="note" style="margin-top:18px">This is an unofficial community packaging project, not affiliated with Waydroid, LineageOS, or Google. Bundled images come from the community <a href="https://github.com/WayDroid-ATV/waydroid-builds">WayDroid-ATV</a> build. See the repository's third-party notices for details.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Waydroid Android 17 for Debian 13 · <a href="https://github.com/mdmuntakim/waydroid">GitHub repository</a> · <a href="https://github.com/mdmuntakim/waydroid/releases">Releases</a> · <a href="https://github.com/mdmuntakim/waydroid/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+name: Question
+description: Ask for help with installation, configuration, or usage
+title: "[Question] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to do, and what have you tried?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Debian version, Waydroid version, desktop/compositor, and relevant verification output.
+      render: text

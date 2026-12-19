@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & ideas
+    url: https://github.com/mdmuntakim/waydroid/discussions
+    about: Ask installation questions, share tips, or start a discussion.
+  - name: Waydroid project
+    url: https://github.com/waydroid/waydroid
+    about: Report issues with Waydroid itself upstream.
+  - name: WayDroid-ATV images
+    url: https://github.com/WayDroid-ATV/waydroid-builds
+    about: Report issues specific to the community Android images upstream.

@@ -3,10 +3,13 @@
 **A ready-to-install Waydroid image package with Android 17 (LineageOS 24.0 / SDK 37), ARM64 app & game translation, Google Play, and a streamlined debug/root profile.**
 
 [![Latest release](https://img.shields.io/github/v/release/mdmuntakim/waydroid?style=for-the-badge&logo=github)](https://github.com/mdmuntakim/waydroid/releases/latest)
+[![Stars](https://img.shields.io/github/stars/mdmuntakim/waydroid?style=for-the-badge&logo=github)](https://github.com/mdmuntakim/waydroid/stargazers)
 [![CI](https://img.shields.io/github/actions/workflow/status/mdmuntakim/waydroid/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/mdmuntakim/waydroid/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-3ddc84?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Debian%2013%20x86__64-a81d33?style=for-the-badge&logo=debian&logoColor=white)](docs/INSTALL.md)
 [![Android](https://img.shields.io/badge/Android-17%20%C2%B7%20SDK%2037-3ddc84?style=for-the-badge&logo=android&logoColor=white)](docs/VERIFY.md)
+
+**[Project page](https://mdmuntakim.github.io/waydroid/) · [Download](https://github.com/mdmuntakim/waydroid/releases/latest) · [Discussions](https://github.com/mdmuntakim/waydroid/discussions) · [Install guide](docs/INSTALL.md)**
 
 > [!NOTE]
 > This is an **unofficial community packaging project**, not affiliated with the Waydroid project, LineageOS, or Google. The bundled Android images come from the community WayDroid-ATV build — see [Third-party notices](THIRD_PARTY_NOTICES.md).
@@ -155,8 +158,9 @@ sudo OUT=/path/to/waydroid-linux-arm64-37.deb ./build-deb.sh
 ├── docs/
 │   ├── INSTALL.md                   # Install, upgrade, removal
 │   ├── ROOT.md                      # Root/debug profile
-│   └── VERIFY.md                    # Verification checklist
-├── assets/                          # Screenshots
+│   ├── VERIFY.md                    # Verification checklist
+│   └── index.html                   # Project landing page (GitHub Pages)
+├── assets/                          # Screenshots and social preview
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
@@ -175,3 +179,9 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licensing and trademark
 ## Contributing
 
 Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If this project saves you time, a ⭐ helps other Waydroid users find it.
+
+## Community
+
+- [Discussions](https://github.com/mdmuntakim/waydroid/discussions) — setup help, tips, and compatibility reports
+- [Compatibility reports](https://github.com/mdmuntakim/waydroid/issues/new/choose) — tell us what worked on your system
+- [Project page](https://mdmuntakim.github.io/waydroid/) — shareable overview with screenshots and install steps
