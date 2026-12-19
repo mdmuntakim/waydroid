@@ -55,25 +55,34 @@ Waydroid Android 17 brings a complete LineageOS 24.0 system image to Debian 13 w
 
 ### Install
 
-1. Download the release package:
+**Option A — APT repository (recommended):**
 
-   ```bash
-   wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android17-debian13-amd64.deb
-   ```
+```bash
+echo 'deb [trusted=yes] https://github.com/mdmuntakim/waydroid/releases/latest/download/ ./' \
+  | sudo tee /etc/apt/sources.list.d/waydroid-android17.list
 
-2. Install the package and run the setup tool:
+sudo apt update
+sudo apt install waydroid-android17
+sudo waydroid-android17-setup
+```
 
-   ```bash
-   sudo apt install ./waydroid-android17-debian13-amd64.deb
-   sudo waydroid-android17-debian13-amd64-setup
-   ```
+**Option B — download the `.deb` directly:**
 
-3. Start Waydroid as your **normal desktop user** — never with `sudo`:
+```bash
+wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android17-debian13-amd64.deb
+wget https://github.com/mdmuntakim/waydroid/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS
 
-   ```bash
-   nohup waydroid session start >/dev/null 2>&1 &
-   waydroid show-full-ui
-   ```
+sudo apt install ./waydroid-android17-debian13-amd64.deb
+sudo waydroid-android17-setup
+```
+
+Start Waydroid as your **normal desktop user** — never with `sudo`:
+
+```bash
+nohup waydroid session start >/dev/null 2>&1 &
+waydroid show-full-ui
+```
 
 That's it. The setup tool handles image linking, configuration, offline initialization, and the overlay in one pass.
 
@@ -119,6 +128,7 @@ Regular `adb shell` stays `uid=2000(shell)`. Waydroid's patched `adbd` reports `
 | --- | --- |
 | `waydroid-android17-debian13-amd64.deb` | Self-contained package: Android 17 images, overlay XML, setup tool, host descriptor patcher |
 | `SHA256SUMS` | Checksum for the release package |
+| `Packages` | APT repository index for `sudo apt install waydroid-android17` |
 | Source code (zip / tar.gz) | GitHub-generated archives of this repository |
 
 Package contents:
@@ -126,8 +136,8 @@ Package contents:
 - `system.img` — WayDroid-ATV `20261017`, LineageOS 24.0 (Android 17, SDK 37, GAPPS, x86_64)
 - `vendor.img` — matching vendor image
 - `android.hardware.touchscreen.multitouch.xml` — overlay declaring multitouch features
-- `waydroid-android17-debian13-amd64-setup` — one-command installer
-- `waydroid-android17-debian13-amd64-fix-descriptors` — host AIDL descriptor patch utility
+- `waydroid-android17-setup` — one-command installer
+- `waydroid-android17-fix-descriptors` — host AIDL descriptor patch utility
 
 ## Build from source
 
@@ -178,6 +188,8 @@ sudo OUT=/path/to/waydroid-android17-debian13-amd64.deb ./build-deb.sh
 **Why root without `su`?** The debug/root profile follows the classic LineageOS 18.1 image model: `ro.debuggable=1`, `test-keys`, and `adb_root` are enabled, and root is available through `sudo waydroid shell`.
 
 **What are the requirements?** Debian 13 x86_64, Waydroid 1.6.3, `libgbinder >= 1.1.45`, a Wayland desktop session, and roughly 2.7 GB for the package plus Android user data.
+
+**Can I install it with APT?** Yes — add the self-hosted repository shown under [Install](#install) and run `sudo apt install waydroid-android17`. The package is not available from the official Debian archive.
 
 **How do I verify the download?** Release assets include `SHA256SUMS`; run `sha256sum -c SHA256SUMS`.
 

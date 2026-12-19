@@ -170,16 +170,15 @@
         <p class="section-lead">Requires Debian 13 (Trixie) x86_64, Waydroid 1.6.3, libgbinder ≥ 1.1.45, and a Wayland desktop session.</p>
         <div class="install-grid">
           <ol class="steps">
-            <li>Download the release package and checksum.</li>
-            <li>Install the package, then run <code>sudo waydroid-android17-debian13-amd64-setup</code>.</li>
+            <li>Add the APT repository (or download the <code>.deb</code> directly from the release).</li>
+            <li>Install <code>waydroid-android17</code>, then run <code>sudo waydroid-android17-setup</code>.</li>
             <li>Start Waydroid as your normal user — never with <code>sudo</code>.</li>
           </ol>
-          <pre><code>wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android17-debian13-amd64.deb
-wget https://github.com/mdmuntakim/waydroid/releases/latest/download/SHA256SUMS
-sha256sum -c SHA256SUMS
-
-sudo apt install ./waydroid-android17-debian13-amd64.deb
-sudo waydroid-android17-debian13-amd64-setup
+          <pre><code>echo 'deb [trusted=yes] https://github.com/mdmuntakim/waydroid/releases/latest/download/ ./' \
+  | sudo tee /etc/apt/sources.list.d/waydroid-android17.list
+sudo apt update
+sudo apt install waydroid-android17
+sudo waydroid-android17-setup
 
 # start as your desktop user
 nohup waydroid session start &gt;/dev/null 2&gt;&amp;1 &amp;

@@ -17,9 +17,27 @@ Set up Waydroid before installing this package if it is not already present:
 sudo apt install waydroid
 ```
 
-## Install the release package
+## Install the package
 
-Download the `.deb` and its checksum from the [latest release](https://github.com/mdmuntakim/waydroid/releases/latest):
+### Option A — APT repository (recommended)
+
+Add the repository and install `waydroid-android17` like any other package:
+
+```bash
+echo 'deb [trusted=yes] https://github.com/mdmuntakim/waydroid/releases/latest/download/ ./' \
+  | sudo tee /etc/apt/sources.list.d/waydroid-android17.list
+
+sudo apt update
+sudo apt install waydroid-android17
+sudo waydroid-android17-setup
+```
+
+The repository is flat metadata hosted alongside the release assets; `apt`
+downloads the 1.8 GB `.deb` directly from the [latest release](https://github.com/mdmuntakim/waydroid/releases/latest). `[trusted=yes]` is used because the metadata is self-hosted and not signed with a Debian archive key.
+
+### Option B — download the `.deb` directly
+
+Download the package and its checksum from the [latest release](https://github.com/mdmuntakim/waydroid/releases/latest):
 
 ```bash
 wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android17-debian13-amd64.deb
@@ -31,7 +49,7 @@ Install the package and run the setup tool:
 
 ```bash
 sudo apt install ./waydroid-android17-debian13-amd64.deb
-sudo waydroid-android17-debian13-amd64-setup
+sudo waydroid-android17-setup
 ```
 
 The setup tool:
@@ -82,15 +100,22 @@ If a `waydroid` package update replaces the host interface files, apply the
 patch again:
 
 ```bash
-sudo /usr/share/waydroid-android17-debian13-amd64/scripts/fix-descriptors.sh
+sudo /usr/share/waydroid-android17/scripts/fix-descriptors.sh
 ```
 
 ## Remove
 
 ```bash
-sudo apt remove waydroid-android17-debian13-amd64
+sudo apt remove waydroid-android17
 ```
 
 Removing the package removes the packaged files under `/usr/share` and the
 convenience commands. Images linked into `/etc/waydroid-extra/images` remain
 available until you remove them manually.
+
+If you added the APT repository, remove it with:
+
+```bash
+sudo rm -f /etc/apt/sources.list.d/waydroid-android17.list
+sudo apt update
+```

@@ -19,5 +19,5 @@ All notable changes to this project are documented here.
   - Android 17 AIDL descriptor patch (`id.waydro.waydroid.*`)
   - offline image linking and initialization
   - timestamped backups for replaced images and config
-- Added one-command setup tool: `waydroid-android17-debian13-amd64-setup`.
+- Added one-command setup tool: `waydroid-android17-setup`.
 - Added documentation, verification checklist, and release packaging script.

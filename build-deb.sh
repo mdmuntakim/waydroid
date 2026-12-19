@@ -7,7 +7,7 @@ SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
 DEB_SRC="$SRC_DIR/deb"
 IMGDIR="${IMGDIR:-/etc/waydroid-extra/images}"
 OUT="${OUT:-$SRC_DIR/waydroid-android17-debian13-amd64.deb}"
-PKG=waydroid-android17-debian13-amd64
+PKG=waydroid-android17
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "ERROR: run as root (sudo $0) so image files can be read" >&2
@@ -48,8 +48,8 @@ install -m 755 "$DEB_SRC/scripts/install.sh" "$ROOT/usr/share/$PKG/scripts/insta
 install -m 755 "$DEB_SRC/scripts/fix-descriptors.sh" "$ROOT/usr/share/$PKG/scripts/fix-descriptors.sh"
 
 # Convenience commands.
-ln -s "../share/$PKG/scripts/install.sh" "$ROOT/usr/bin/waydroid-android17-debian13-amd64-setup"
-ln -s "../share/$PKG/scripts/fix-descriptors.sh" "$ROOT/usr/bin/waydroid-android17-debian13-amd64-fix-descriptors"
+ln -s "../share/$PKG/scripts/install.sh" "$ROOT/usr/bin/waydroid-android17-setup"
+ln -s "../share/$PKG/scripts/fix-descriptors.sh" "$ROOT/usr/bin/waydroid-android17-fix-descriptors"
 
 INSTALLED_SIZE=$(du -sk "$ROOT/usr" | awk '{print $1}')
 sed "s/@INSTALLED_SIZE@/$INSTALLED_SIZE/" "$DEB_SRC/control" > "$ROOT/DEBIAN/control"

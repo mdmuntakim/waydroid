@@ -1,4 +1,4 @@
-Package: waydroid-android17-debian13-amd64
+Package: waydroid-android17
 Version: 20261017-1
 Section: misc
 Priority: optional
@@ -19,5 +19,5 @@ Description: Waydroid Android 17 (SDK 37) images with ARM64 translation support
     clears legacy Houdini/ARM32 overrides, adds the root/debug properties to
     waydroid.cfg, and initializes Waydroid offline
  .
- Run "sudo waydroid-android17-debian13-amd64-setup" after installation, then start the
+ Run "sudo waydroid-android17-setup" after installation, then start the
  Waydroid session as your normal desktop user.

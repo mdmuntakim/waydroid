@@ -32,6 +32,6 @@ jobs:
         run: |
           test -f deb/control
           test -f deb/postinst
-          grep -q '^Package: waydroid-android17-debian13-amd64$' deb/control
+          grep -q '^Package: waydroid-android17$' deb/control
           grep -q '^Architecture: amd64$' deb/control
           echo "package metadata valid"
