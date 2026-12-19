@@ -1,7 +1,3 @@
-<div align="center">
-  <img src="assets/banner.svg" alt="Waydroid Android 17 for Debian 13" width="100%">
-</div>
-
 # Waydroid Android 17 for Debian 13
 
 **A ready-to-install Waydroid image package with Android 17 (LineageOS 24.0 / SDK 37), ARM64 app & game translation, Google Play, and a streamlined debug/root profile.**
@@ -28,8 +24,18 @@ Waydroid Android 17 brings a complete LineageOS 24.0 system image to Debian 13 w
 - **One-command setup** that links the bundled images, prepares `waydroid.cfg`, initializes Waydroid offline, and installs the overlay.
 - **Debian 13 host integration** for Waydroid 1.6.3 and libgbinder 1.1.45+.
 
+## Screenshots
+
 <p align="center">
-  <img src="assets/screenshot.webp" alt="About phone screen showing Android 17 and LineageOS 24.0 on Waydroid" width="900">
+  <img src="assets/app-drawer.webp" alt="App drawer showing installed apps including FC Mobile, Play Store, Settings, Files and Gallery" width="900">
+</p>
+
+| Settings | All apps |
+| --- | --- |
+| ![Network and internet settings](assets/settings.webp) | ![All apps list](assets/apps.webp) |
+
+<p align="center">
+  <img src="assets/screenshot.webp" alt="About phone showing Android 17 and LineageOS 24.0 on Waydroid" width="900">
 </p>
 
 ## Quick start
@@ -146,7 +152,7 @@ sudo OUT=/path/to/waydroid-linux-arm64-37.deb ./build-deb.sh
 │   ├── INSTALL.md                   # Install, upgrade, removal
 │   ├── ROOT.md                      # Root/debug profile
 │   └── VERIFY.md                    # Verification checklist
-├── assets/                          # Banner and screenshot
+├── assets/                          # Screenshots
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
