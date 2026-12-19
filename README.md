@@ -27,15 +27,19 @@ Waydroid Android 17 brings a complete LineageOS 24.0 system image to Debian 13 w
 ## Screenshots
 
 <p align="center">
-  <img src="assets/app-drawer.webp" alt="App drawer showing installed apps including FC Mobile, Play Store, Settings, Files and Gallery" width="900">
+  <img src="assets/app-drawer.webp" alt="App drawer showing installed apps including Play Store, Settings, Files, Gallery and Termux" width="900">
 </p>
 
-| Settings | All apps |
+| Settings | Display |
 | --- | --- |
-| ![Network and internet settings](assets/settings.webp) | ![All apps list](assets/apps.webp) |
+| ![Network and internet settings](assets/settings.webp) | ![Display settings](assets/display.webp) |
+| **Sound & vibration** | **Storage** |
+| ![Sound and vibration settings](assets/sound.webp) | ![Storage settings](assets/storage.webp) |
+| **All apps** | **About phone** |
+| ![All apps list](assets/apps.webp) | ![About phone showing Android 17 and LineageOS 24.0 on Waydroid](assets/about.webp) |
 
 <p align="center">
-  <img src="assets/screenshot.webp" alt="About phone showing Android 17 and LineageOS 24.0 on Waydroid" width="900">
+  <img src="assets/quick-settings.webp" alt="Quick settings control center with Wi-Fi, Bluetooth, Cast, brightness and system tiles" width="460">
 </p>
 
 ## Quick start
