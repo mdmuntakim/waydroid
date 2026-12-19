@@ -58,13 +58,13 @@ Waydroid Android 17 brings a complete LineageOS 24.0 system image to Debian 13 w
 1. Download the release package:
 
    ```bash
-   wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-linux-arm64-37.deb
+   wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android-17-debian-13-amd64.deb
    ```
 
 2. Install the package and run the setup tool:
 
    ```bash
-   sudo apt install ./waydroid-linux-arm64-37.deb
+   sudo apt install ./waydroid-android-17-debian-13-amd64.deb
    sudo waydroid-linux-arm64-37-setup
    ```
 
@@ -117,7 +117,7 @@ Regular `adb shell` stays `uid=2000(shell)`. Waydroid's patched `adbd` reports `
 
 | Asset | Description |
 | --- | --- |
-| `waydroid-linux-arm64-37.deb` | Self-contained package: Android 17 images, overlay XML, setup tool, host descriptor patcher |
+| `waydroid-android-17-debian-13-amd64.deb` | Self-contained package: Android 17 images, overlay XML, setup tool, host descriptor patcher |
 | `SHA256SUMS` | Checksum for the release package |
 | Source code (zip / tar.gz) | GitHub-generated archives of this repository |
 

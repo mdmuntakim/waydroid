@@ -22,7 +22,7 @@ sudo apt install waydroid
 Download the `.deb` and its checksum from the [latest release](https://github.com/mdmuntakim/waydroid/releases/latest):
 
 ```bash
-wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-linux-arm64-37.deb
+wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-android-17-debian-13-amd64.deb
 wget https://github.com/mdmuntakim/waydroid/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
@@ -30,7 +30,7 @@ sha256sum -c SHA256SUMS
 Install the package and run the setup tool:
 
 ```bash
-sudo apt install ./waydroid-linux-arm64-37.deb
+sudo apt install ./waydroid-android-17-debian-13-amd64.deb
 sudo waydroid-linux-arm64-37-setup
 ```
 
