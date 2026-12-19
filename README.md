@@ -7,6 +7,40 @@
 [![GitHub Stars](https://img.shields.io/github/stars/mdmuntakim/waydroid.svg?color=EA54A6)](https://github.com/mdmuntakim/waydroid/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/mdmuntakim/waydroid.svg?color=006EB3)](https://github.com/mdmuntakim/waydroid/network/members)
 [![GitHub Issues](https://img.shields.io/github/issues/mdmuntakim/waydroid.svg)](https://github.com/mdmuntakim/waydroid/issues)
+[![GitHub Total Downloads](https://img.shields.io/github/downloads/mdmuntakim/waydroid/total.svg?color=3ddc84)](https://github.com/mdmuntakim/waydroid/releases)
+
+**[Project page](https://mdmuntakim.github.io/waydroid/) · [Download](https://github.com/mdmuntakim/waydroid/releases/latest) · [Discussions](https://github.com/mdmuntakim/waydroid/discussions) · [Install guide](docs/INSTALL.md)**
+
+> [!NOTE]
+> This is an **unofficial community packaging project**, not affiliated with the Waydroid project, LineageOS, or Google. The bundled Android images come from the community WayDroid-ATV build — see [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Quick start (one‑command)
+```bash
+echo 'deb [trusted=yes] https://github.com/mdmuntakim/waydroid/releases/latest/download/ ./' | sudo tee /etc/apt/sources.list.d/waydroid-android17.list
+sudo apt update
+sudo apt install waydroid-android17
+sudo waydroid-android17-setup
+```
+
+Start Waydroid as your **normal desktop user** — never with `sudo`:
+```bash
+nohup waydroid session start >/dev/null 2>&1 &
+waydroid show-full-ui
+```
+
+### Share this repo (one click)
+- **Twitter**: `https://twitter.com/intent/tweet?text=Waydroid%20Android%2017%20for%20Debian%2013%20%F0%9F%9A%80%20ARM64%20translation%2C%20Google%20Play%20one%E2%80%91command%20setup.%20%E2%9C%93%20https%3A%2F%2Fgithub.com%2Fmdmuntakim%2Fwaydroid%20#Waydroid #Debian13 #Android17 #ARM64`
+- **Reddit**: `https://reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fmdmuntakim%2Fwaydroid&title=Waydroid%20Android%2017%20for%20Debian%2013`
+- **Hacker News**: `https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fmdmuntakim%2Fwaydroid&t=Waydroid%20Android%2017%20for%20Debian%2013`
+
+Full share texts and submission URLs are in [SHARE.md](SHARE.md).
+```
+
+## Quick access
+[![GitHub Release](https://img.shields.io/github/release/mdmuntakim/waydroid.svg)](https://github.com/mdmuntakim/waydroid/releases/latest)
+[![GitHub Stars](https://img.shields.io/github/stars/mdmuntakim/waydroid.svg?color=EA54A6)](https://github.com/mdmuntakim/waydroid/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/mdmuntakim/waydroid.svg?color=006EB3)](https://github.com/mdmuntakim/waydroid/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/mdmuntakim/waydroid.svg)](https://github.com/mdmuntakim/waydroid/issues)
 
 **Quick start** (one‑command):
 ```bash
