@@ -1,0 +1,8 @@
+# GitHub Pages for waydroid — unofficial community packaging
+# https://mdmuntakim.github.io/waydroid/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mdmuntakim.github.io/waydroid/sitemap.xml
+
