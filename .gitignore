@@ -1,0 +1,15 @@
+# Build outputs
+*.deb
+waydroid-linux-arm64-37.deb
+SHA256SUMS
+
+# Android images and backups
+*.img
+*.img.backup-*
+*.bak
+
+# Staging and test artifacts
+.waydroid-deb-stage.*
+__pycache__/
+*.pyc
+.DS_Store

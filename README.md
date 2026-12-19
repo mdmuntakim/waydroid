@@ -1,0 +1,167 @@
+<div align="center">
+  <img src="assets/banner.svg" alt="Waydroid Android 17 for Debian 13" width="100%">
+</div>
+
+# Waydroid Android 17 for Debian 13
+
+**A ready-to-install Waydroid image package with Android 17 (LineageOS 24.0 / SDK 37), ARM64 app & game translation, Google Play, and a streamlined debug/root profile.**
+
+[![Latest release](https://img.shields.io/github/v/release/mdmuntakim/waydroid?style=for-the-badge&logo=github)](https://github.com/mdmuntakim/waydroid/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/mdmuntakim/waydroid/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/mdmuntakim/waydroid/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-3ddc84?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Debian%2013%20x86__64-a81d33?style=for-the-badge&logo=debian&logoColor=white)](docs/INSTALL.md)
+[![Android](https://img.shields.io/badge/Android-17%20%C2%B7%20SDK%2037-3ddc84?style=for-the-badge&logo=android&logoColor=white)](docs/VERIFY.md)
+
+> [!NOTE]
+> This is an **unofficial community packaging project**, not affiliated with the Waydroid project, LineageOS, or Google. The bundled Android images come from the community WayDroid-ATV build — see [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+---
+
+## Overview
+
+Waydroid Android 17 brings a complete LineageOS 24.0 system image to Debian 13 with the pieces needed for a desktop Android experience on x86_64:
+
+- **Android 17 / LineageOS 24.0 / SDK 37** with Google Play services included.
+- **ARM64 translation** via the image's own `libndk_translation.so`, so ARM64-only apps and games install and run.
+- **Google Play ready** with the multitouch feature overlay applied, so ARM64-only titles are visible in the store.
+- **Debug/root profile** modeled after the classic LineageOS 18.1 Waydroid image: `ro.debuggable=1`, `ro.adb.secure=0`, `test-keys` build tags, `adb_root`, and a root container shell via `sudo waydroid shell`.
+- **One-command setup** that links the bundled images, prepares `waydroid.cfg`, initializes Waydroid offline, and installs the overlay.
+- **Debian 13 host integration** for Waydroid 1.6.3 and libgbinder 1.1.45+.
+
+<p align="center">
+  <img src="assets/screenshot.webp" alt="About phone screen showing Android 17 and LineageOS 24.0 on Waydroid" width="900">
+</p>
+
+## Quick start
+
+### Requirements
+
+- Debian 13 (Trixie) **x86_64**
+- Waydroid **1.6.3** and `libgbinder >= 1.1.45`
+- A Wayland desktop session (KDE Plasma, GNOME, etc.)
+
+### Install
+
+1. Download the release package:
+
+   ```bash
+   wget https://github.com/mdmuntakim/waydroid/releases/latest/download/waydroid-linux-arm64-37.deb
+   ```
+
+2. Install the package and run the setup tool:
+
+   ```bash
+   sudo apt install ./waydroid-linux-arm64-37.deb
+   sudo waydroid-linux-arm64-37-setup
+   ```
+
+3. Start Waydroid as your **normal desktop user** — never with `sudo`:
+
+   ```bash
+   nohup waydroid session start >/dev/null 2>&1 &
+   waydroid show-full-ui
+   ```
+
+That's it. The setup tool handles image linking, configuration, offline initialization, and the overlay in one pass.
+
+Full instructions, upgrade notes, and removal steps are in [docs/INSTALL.md](docs/INSTALL.md).
+
+## Verify
+
+```bash
+waydroid shell -- getprop ro.build.version.release    # 17
+waydroid shell -- getprop ro.build.version.sdk        # 37
+waydroid shell -- getprop ro.product.cpu.abilist      # x86_64,arm64-v8a,x86
+waydroid shell -- getprop ro.dalvik.vm.native.bridge  # libndk_translation.so
+waydroid shell -- pm list features | grep multitouch  # multitouch features present
+sudo waydroid shell -- id                             # uid=0(root)
+waydroid shell -- getprop ro.debuggable               # 1
+waydroid shell -- getprop ro.build.tags               # test-keys
+```
+
+More checks in [docs/VERIFY.md](docs/VERIFY.md).
+
+## Root access
+
+This build uses a **debug/root profile without Magisk or `su`**:
+
+- `ro.debuggable=1`
+- `ro.adb.secure=0`
+- `ro.build.tags=test-keys` and `test-keys` across build tag properties
+- `init.svc.adb_root=running`
+- `init.svc.adbd=running`
+
+Use a root shell from the host with:
+
+```bash
+sudo waydroid shell -- id
+# uid=0(root) gid=0(root) groups=0(root)
+```
+
+Regular `adb shell` stays `uid=2000(shell)`. Waydroid's patched `adbd` reports `not available in Waydroid` for `adb root` — the LineageOS 18.1 Waydroid image behaves the same way, so this project keeps the same model: root access through the container shell and debug properties. Details in [docs/ROOT.md](docs/ROOT.md).
+
+## What's in the release
+
+| Asset | Description |
+| --- | --- |
+| `waydroid-linux-arm64-37.deb` | Self-contained package: Android 17 images, overlay XML, setup tool, host descriptor patcher |
+| `SHA256SUMS` | Checksum for the release package |
+| Source code (zip / tar.gz) | GitHub-generated archives of this repository |
+
+Package contents:
+
+- `system.img` — WayDroid-ATV `20261017`, LineageOS 24.0 (Android 17, SDK 37, GAPPS, x86_64)
+- `vendor.img` — matching vendor image
+- `android.hardware.touchscreen.multitouch.xml` — overlay declaring multitouch features
+- `waydroid-linux-arm64-37-setup` — one-command installer
+- `waydroid-linux-arm64-37-fix-descriptors` — host AIDL descriptor patch utility
+
+## Build from source
+
+The build script packages the Android images currently linked in `/etc/waydroid-extra/images` together with the files in `deb/`:
+
+```bash
+sudo ./build-deb.sh
+```
+
+By default the package is written next to the script as `waydroid-linux-arm64-37.deb`. Override the output location with `OUT`:
+
+```bash
+sudo OUT=/path/to/waydroid-linux-arm64-37.deb ./build-deb.sh
+```
+
+## Project layout
+
+```text
+.
+├── build-deb.sh                     # Reproducible Debian package builder
+├── deb/
+│   ├── control                      # Package metadata and dependencies
+│   ├── postinst                     # Post-install guidance
+│   ├── overlay/                     # Multitouch feature declaration
+│   └── scripts/
+│       ├── install.sh               # One-command host setup
+│       └── fix-descriptors.sh       # Android 17 AIDL descriptor patch
+├── docs/
+│   ├── INSTALL.md                   # Install, upgrade, removal
+│   ├── ROOT.md                      # Root/debug profile
+│   └── VERIFY.md                    # Verification checklist
+├── assets/                          # Banner and screenshot
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── THIRD_PARTY_NOTICES.md
+```
+
+## Credits
+
+- [Waydroid](https://github.com/waydroid/waydroid) — Android container for Linux
+- [WayDroid-ATV](https://github.com/WayDroid-ATV/waydroid-builds) — community LineageOS 24.0 / Android 17 image build
+- [LineageOS](https://lineageos.org/) — Android distribution sources
+- Debian, libgbinder, and the Android NDK translation stack
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licensing and trademark details.
+
+## Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If this project saves you time, a ⭐ helps other Waydroid users find it.

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    cat <<'EOF'
+waydroid-linux-arm64-37 installed.
+
+To apply the bundled images and patches, run:
+  sudo waydroid-linux-arm64-37-setup
+
+Then start Waydroid as your normal user (not root):
+  nohup waydroid session start >/dev/null 2>&1 &
+  waydroid show-full-ui
+
+If you are upgrading an existing install and Play Store still hides ARM-only
+games, clear its data once and sign in again:
+  sudo waydroid shell -- pm clear com.android.vending
+EOF
+fi
+exit 0

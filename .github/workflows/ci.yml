@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bash syntax check
+        run: |
+          bash -n build-deb.sh
+          bash -n deb/scripts/install.sh
+          bash -n deb/scripts/fix-descriptors.sh
+
+      - name: Validate overlay XML
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("deb/overlay/android.hardware.touchscreen.multitouch.xml")
+          print("overlay XML valid")
+          PY
+
+      - name: Validate package metadata
+        run: |
+          test -f deb/control
+          test -f deb/postinst
+          grep -q '^Package: waydroid-linux-arm64-37$' deb/control
+          grep -q '^Architecture: amd64$' deb/control
+          echo "package metadata valid"
